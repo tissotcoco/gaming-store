@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gaming Store</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#070b14;
+    color:white;
+}
+
+/* HEADER */
+
+header{
+    background:#0f172a;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 4px 15px rgba(0,0,0,0.5);
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#3b82f6;
+}
+
+.panier{
+    background:#1e293b;
+    padding:12px 18px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:18px;
+}
+
+.panier:hover{
+    background:#2563eb;
+}
+
+/* TITRES */
+
+.titreCategorie{
+    font-size:35px;
+    margin:40px;
+    color:#3b82f6;
+}
+
+/* PRODUITS */
+
+.produits{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+    padding:40px;
+}
+
+.produit{
+    background:#111827;
+    border-radius:18px;
+    overflow:hidden;
+    transition:0.3s;
+    box-shadow:0 5px 20px rgba(0,0,0,0.5);
+}
+
+.produit:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 25px rgba(37,99,235,0.4);
+}
+
+.produit img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+.contenu{
+    padding:20px;
+}
+
+.contenu h3{
+    margin-bottom:12px;
+    font-size:24px;
+}
+
+.desc{
+    color:#cbd5e1;
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:15px;
+}
+
+.prix{
+    color:#22c55e;
+    font-size:26px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+button.ajout{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button.ajout:hover{
+    background:#1d4ed8;
+}
+
+/* PANIER */
+
+#panierBox{
+    position:fixed;
+    top:90px;
+    right:20px;
+    width:320px;
+    background:#111827;
+    border-radius:15px;
+    padding:20px;
+    display:none;
+    box-shadow:0 5px 25px rgba(0,0,0,0.6);
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:#0f172a;
+    margin-top:50px;
+    color:#94a3b8;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+🖥 Gaming Store
+</div>
+
+<div class="panier" onclick="togglePanier()">
+🛒 <span id="count">0</span> articles |
+<span id="total">0</span> €
+</div>
+
+</header>
+
+<!-- ================= PC MONTÉS ================= -->
+
+<h2 class="titreCategorie">
+🔥 PC GAMER MONTÉS
+</h2>
+
+<section class="produits">
+
+<div class="produit">
+
+<img src="https://infomaxparis.com/29388-medium_default/pc-gamer-hasaki.jpg">
+
+<div class="contenu">
+
+<h3>PC Gamer Hasaki</h3>
+
+<p class="desc">
+RTX 5060 - Ryzen 5 5500 - 16Go DDR4 - SSD 480Go
+</p>
+
+<p class="prix">
+829 €
+</p>
+
+<button class="ajout" onclick="ajouter(829)">
+Ajouter au panier
+</button>
+
+</div>
+</div>
+
+<div class="produit">
+
+<img src="https://infomaxparis.com/28162-medium_default/pc-gamer-storm.jpg">
+
+<div class="contenu">
+
+<h3>PC Gamer Storm</h3>
+
+<p class="desc">
+RTX 5060 Ti - Ryzen 7 5700X - 16Go DDR4
+</p>
+
+<p class="prix">
+949 €
+</p>
+
+<button class="ajout" onclick="ajouter(949)">
+Ajouter au panier
+</button>
+
+</div>
+</div>
+
+<div class="produit">
+
+<img src="https://infomaxparis.com/29381-medium_default/pc-gamer-ciboule-miku-limited-edition.jpg">
+
+<div class="contenu">
+
+<h3>PC Gamer Miku Edition</h3>
+
+<p class="desc">
+RTX 5080 - Ryzen 7 9850X3D - DDR5 RGB - ASUS ROG
+</p>
+
+<p class="prix">
+4499 €
+</p>
+
+<button class="ajout" onclick="ajouter(4499)">
+Ajouter au panier
+</button>
+
+</div>
+</div>
+
+</section>
+
+<!-- ================= GPU ================= -->
+
+<h2 class="titreCategorie">
+🎮 CARTES GRAPHIQUES
+</h2>
+
+<section class="produits">
+
+<div class="produit">
+
+<img src="https://infomaxparis.com/27494-medium_default/asus-dual-geforce-rtx-5060-oc-edition-8gb.jpg">
+
+<div class="contenu">
+
+<h3>RTX 5060 ASUS</h3>
+
+<p class="desc">
+Carte graphique gaming ASUS 8Go
+</p>
+
+<p class="prix">
+449 €
+</p>
+
+<button class="ajout" onclick="ajouter(449)">
+Ajouter au panier
+</button>
+
+</div>
+</div>
+
+<div class="produit">
+
+<img src="https://infomaxparis.com/29248-medium_default/gigabyte-geforce-rtx-5070-ti-windforce-oc-v2-16g.jpg">
+
+<div class="contenu">
+
+<h3>RTX 5070 Ti</h3>
+
+<p class="desc">
+Gigabyte WINDFORCE OC 16Go
+</p>
+
+<p class="prix">
+1149 €
+</p>
+
+<button class="ajout" onclick="ajouter(1149)">
+Ajouter au panier
+</button>
+
+</div>
+</div>
+
+</section>
+
+<!-- ================= CPU ================= -->
+
+<h2 class="titreCategorie">
+⚡ PROCESSEURS
+</h2>
+
+<section class="produits">
+
+<div class="produit">
+
+<img src="https://infomaxparis.com/28393-medium_default/amd-ryzen-5-7500x3d-40ghz-45ghz-tray.jpg">
+
+<div class="contenu">
+
+<h3>Ryzen 5 7500X3D</h3>
+
+<p class="desc">
+CPU gaming AMD ultra performant
+</p>
+
+<p class="prix">
+251 €
+</p>
+
+<button class="ajout" onclick="ajouter(251)">
+Ajouter au panier
+</button>
+
+</div>
+</div>
+
+<div class="produit">
+
+<img src="https://infomaxparis.com/29475-medium_default/amd-ryzen-9-9950x3d2-43-56ghz.jpg">
+
+<div class="contenu">
+
+<h3>Ryzen 9 9950X3D</h3>
+
+<p class="desc">
+Processeur haut de gamme gaming
+</p>
+
+<p class="prix">
+959 €
+</p>
+
+<button class="ajout" onclick="ajouter(959)">
+Ajouter au panier
+</button>
+
+</div>
+</div>
+
+</section>
+
+<!-- ================= RAM ================= -->
+
+<h2 class="titreCategorie">
+🧠 MÉMOIRES RAM
+</h2>
+
+<section class="produits">
+
+<div class="produit">
+
+<img src="https://infomaxparis.com/26530-medium_default/adata-xpg-spectrix-d35-rgb-ddr4-2x8gb-3600-blanc.jpg">
+
+<div class="contenu">
+
+<h3>ADATA DDR4 RGB</h3>
+
+<p class="desc">
+16Go DDR4 RGB 3600MHz
+</p>
+
+<p class="prix">
+219 €
+</p>
+
+<button class="ajout" onclick="ajouter(219)">
+Ajouter au panier
+</button>
+
+</div>
+</div>
+
+<div class="produit">
+
+<img src="https://infomaxparis.com/29436-medium_default/team-group-t-force-delta-rgb-2x32gb-ddr5-6000mhz-cl38-blanc.jpg">
+
+<div class="contenu">
+
+<h3>DDR5 RGB 64Go</h3>
+
+<p class="desc">
+Team Group T-Force Delta RGB
+</p>
+
+<p class="prix">
+899 €
+</p>
+
+<button class="ajout" onclick="ajouter(899)">
+Ajouter au panier
+</button>
+
+</div>
+</div>
+
+</section>
+
+<!-- PANIER -->
+
+<div id="panierBox">
+
+<h3>
+🛒 Votre panier
+</h3>
+
+<p id="details">
+Aucun article
+</p>
+
+</div>
+
+<footer>
+© 2026 Gaming Store - Tous droits réservés
+</footer>
+
+<script>
+
+let count = 0;
+let total = 0;
+
+function ajouter(price){
+
+count++;
+total += price;
+
+document.getElementById("count").textContent = count;
+
+document.getElementById("total").textContent = total;
+
+document.getElementById("details").innerHTML =
+"Articles : " + count +
+"<br>Total : " + total + " €";
+}
+
+function togglePanier(){
+
+let box = document.getElementById("panierBox");
+
+if(box.style.display === "block"){
+    box.style.display = "none";
+}
+else{
+    box.style.display = "block";
+}
+
+}
+
+</script>
+
+</body>
+</html>
