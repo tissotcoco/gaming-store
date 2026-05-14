@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gaming Store</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#070b14;
+    color:white;
+}
+
+/* HEADER */
+
+header{
+    background:#0f172a;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#3b82f6;
+}
+
+.panier{
+    background:#1e293b;
+    padding:12px 18px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.panier:hover{
+    background:#2563eb;
+}
+
+/* TITRES */
+
+.titreCategorie{
+    font-size:35px;
+    margin:40px;
+    color:#3b82f6;
+}
+
+/* PRODUITS */
+
+.produits{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+    padding:40px;
+}
+
+.produit{
+    background:#111827;
+    border-radius:18px;
+    overflow:hidden;
+    transition:0.3s;
+    box-shadow:0 5px 20px rgba(0,0,0,0.5);
+}
+
+.produit:hover{
+    transform:translateY(-8px);
+}
+
+.produit img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.contenu{
+    padding:20px;
+}
+
+.contenu h3{
+    margin-bottom:10px;
+}
+
+.desc{
+    color:#cbd5e1;
+    margin-bottom:15px;
+}
+
+.prix{
+    color:#22c55e;
+    font-size:24px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+/* BOUTON */
+
+button.ajout{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button.ajout:hover{
+    background:#1d4ed8;
+}
+
+/* PANIER */
+
+#panierBox{
+    position:fixed;
+    top:90px;
+    right:20px;
+    width:350px;
+    max-height:500px;
+    overflow:auto;
+    background:#111827;
+    border-radius:15px;
+    padding:20px;
+    display:none;
+    box-shadow:0 5px 25px rgba(0,0,0,0.7);
+}
+
+.articlePanier{
+    border-bottom:1px solid #374151;
+    padding:10px 0;
+}
+
+.controls{
+    display:flex;
+    gap:10px;
+    margin-top:10px;
+}
+
+.controls button{
+    padding:5px 10px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.plus{
+    background:#22c55e;
+    color:white;
+}
+
+.moins{
+    background:#ef4444;
+    color:white;
+}
+
+.totalBox{
+    margin-top:20px;
+    font-size:22px;
+    color:#22c55e;
+    font-weight:bold;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:#0f172a;
+    margin-top:50px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+🖥 Gaming Store
+</div>
+
+<div class="panier" onclick="togglePanier()">
+🛒 <span id="count">0</span> article(s)
+</div>
+
+</header>
+
+<!-- ================= PC MONTÉS ================= -->
+
+<h2 class="titreCategorie">
+🔥 PC GAMER MONTÉS
+</h2>
+
+<section class="produits">
+
+<div class="produit">
+<img src="https://infomaxparis.com/29388-medium_default/pc-gamer-hasaki.jpg">
+
+<div class="contenu">
+
+<h3>PC Gamer Hasaki</h3>
+
+<p class="desc">
+RTX 5060 - Ryzen 5 5500 - 16Go DDR4 - SSD 480Go
+</p>
+
+<p class="prix">
+829 €
+</p>
+
+<button class="ajout"
+onclick="ajouterProduit('PC Gamer Hasaki',829)">
+Ajouter au panier
+</button>
+
+</div>
+</div>
+
+<div class="produit">
+
+<img src="https://infomaxparis.com/28162-medium_default/pc-gamer-storm.jpg">
+
+<div class="contenu">
+
+<h3>PC Gamer Storm</h3>
+
+<p class="desc">
+RTX 5060 Ti - Ryzen 7 5700X - 16Go DDR4
+</p>
+
+<p class="prix">
+949 €
+</p>
+
+<button class="ajout"
+onclick="ajouterProduit('PC Gamer Storm',949)">
+Ajouter au panier
+</button>
+
+</div>
+</div>
+
+<div class="produit">
+
+<img src="https://infomaxparis.com/29381-medium_default/pc-gamer-ciboule-miku-limited-edition.jpg">
+
+<div class="contenu">
+
+<h3>PC Gamer Miku Edition</h3>
+
+<p class="desc">
+RTX 5080 - Ryzen 7 9850X3D - DDR5 RGB
+</p>
+
+<p class="prix">
+4499 €
+</p>
+
+<button class="ajout"
+onclick="ajouterProduit('PC Gamer Miku Edition',4499)">
+Ajouter au panier
+</button>
+
+</div>
+</div>
+
+</section>
+
+<!-- ================= GPU ================= -->
+
+<h2 class="titreCategorie">
+🎮 CARTES GRAPHIQUES
+</h2>
+
+<section class="produits">
+
+<div class="produit">
+
+<img src="https://infomaxparis.com/27494-medium_default/asus-dual-geforce-rtx-5060-oc-edition-8gb.jpg">
+
+<div class="contenu">
+
+<h3>RTX 5060 ASUS</h3>
+
+<p class="desc">
+Carte graphique gaming ASUS 8Go
+</p>
+
+<p class="prix">
+449 €
+</p>
+
+<button class="ajout"
+onclick="ajouterProduit('RTX 5060 ASUS',449)">
+Ajouter au panier
+</button>
+
+</div>
+</div>
+
+<div class="produit">
+
+<img src="https://infomaxparis.com/29248-medium_default/gigabyte-geforce-rtx-5070-ti-windforce-oc-v2-16g.jpg">
+
+<div class="contenu">
+
+<h3>RTX 5070 Ti</h3>
+
+<p class="desc">
+Gigabyte WINDFORCE OC 16Go
+</p>
+
+<p class="prix">
+1149 €
+</p>
+
+<button class="ajout"
+onclick="ajouterProduit('RTX 5070 Ti',1149)">
+Ajouter au panier
+</button>
+
+</div>
+</div>
+
+</section>
+
+<!-- ================= CPU ================= -->
+
+<h2 class="titreCategorie">
+⚡ PROCESSEURS
+</h2>
+
+<section class="produits">
+
+<div class="produit">
+
+<img src="https://infomaxparis.com/28393-medium_default/amd-ryzen-5-7500x3d-40ghz-45ghz-tray.jpg">
+
+<div class="contenu">
+
+<h3>Ryzen 5 7500X3D</h3>
+
+<p class="desc">
+CPU gaming AMD ultra performant
+</p>
+
+<p class="prix">
+251 €
+</p>
+
+<button class="ajout"
+onclick="ajouterProduit('Ryzen 5 7500X3D',251)">
+Ajouter au panier
+</button>
+
+</div>
+</div>
+
+<div class="produit">
+
+<img src="https://infomaxparis.com/29475-medium_default/amd-ryzen-9-9950x3d2-43-56ghz.jpg">
+
+<div class="contenu">
+
+<h3>Ryzen 9 9950X3D</h3>
+
+<p class="desc">
+Processeur haut de gamme gaming
+</p>
+
+<p class="prix">
+959 €
+</p>
+
+<button class="ajout"
+onclick="ajouterProduit('Ryzen 9 9950X3D',959)">
+Ajouter au panier
+</button>
+
+</div>
+</div>
+
+</section>
+
+<!-- ================= RAM ================= -->
+
+<h2 class="titreCategorie">
+🧠 MÉMOIRES RAM
+</h2>
+
+<section class="produits">
+
+<div class="produit">
+
+<img src="https://infomaxparis.com/26530-medium_default/adata-xpg-spectrix-d35-rgb-ddr4-2x8gb-3600-blanc.jpg">
+
+<div class="contenu">
+
+<h3>ADATA DDR4 RGB</h3>
+
+<p class="desc">
+16Go DDR4 RGB 3600MHz
+</p>
+
+<p class="prix">
+219 €
+</p>
+
+<button class="ajout"
+onclick="ajouterProduit('ADATA DDR4 RGB',219)">
+Ajouter au panier
+</button>
+
+</div>
+</div>
+
+<div class="produit">
+
+<img src="https://infomaxparis.com/29436-medium_default/team-group-t-force-delta-rgb-2x32gb-ddr5-6000mhz-cl38-blanc.jpg">
+
+<div class="contenu">
+
+<h3>DDR5 RGB 64Go</h3>
+
+<p class="desc">
+Team Group T-Force Delta RGB
+</p>
+
+<p class="prix">
+899 €
+</p>
+
+<button class="ajout"
+onclick="ajouterProduit('DDR5 RGB 64Go',899)">
+Ajouter au panier
+</button>
+
+</div>
+</div>
+
+</section>
+
+<!-- PANIER -->
+
+<div id="panierBox">
+
+<h2>
+🛒 Votre panier
+</h2>
+
+<div id="listePanier"></div>
+
+<div class="totalBox">
+Total : <span id="prixTotal">0</span> €
+</div>
+
+</div>
+
+<footer>
+© 2026 Gaming Store
+</footer>
+
+<script>
+
+let panier = [];
+
+function ajouterProduit(nom,prix){
+
+let produit = panier.find(p => p.nom === nom);
+
+if(produit){
+    produit.quantite++;
+}
+else{
+    panier.push({
+        nom:nom,
+        prix:prix,
+        quantite:1
+    });
+}
+
+afficherPanier();
+}
+
+function afficherPanier(){
+
+let liste = document.getElementById("listePanier");
+
+liste.innerHTML = "";
+
+let total = 0;
+let totalArticles = 0;
+
+panier.forEach((produit,index)=>{
+
+total += produit.prix * produit.quantite;
+
+totalArticles += produit.quantite;
+
+liste.innerHTML += `
+
+<div class="articlePanier">
+
+<h3>${produit.nom}</h3>
+
+<p>
+${produit.prix} € x ${produit.quantite}
+</p>
+
+<div class="controls">
+
+<button class="plus"
+onclick="modifierQuantite(${index},1)">
++
+</button>
+
+<button class="moins"
+onclick="modifierQuantite(${index},-1)">
+-
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("prixTotal").textContent = total;
+
+document.getElementById("count").textContent = totalArticles;
+}
+
+function modifierQuantite(index,valeur){
+
+panier[index].quantite += valeur;
+
+if(panier[index].quantite <= 0){
+    panier.splice(index,1);
+}
+
+afficherPanier();
+}
+
+function togglePanier(){
+
+let box = document.getElementById("panierBox");
+
+if(box.style.display === "block"){
+    box.style.display = "none";
+}
+else{
+    box.style.display = "block";
+}
+
+}
+
+</script>
+
+</body>
+</html>
